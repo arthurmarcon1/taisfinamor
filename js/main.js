@@ -25,11 +25,10 @@ const T=[
  ['Projeto completo','Detalhamento técnico, imagens, especificações de materiais e marcenaria.'],
  ['Acompanhamento','Suporte durante a obra e na escolha final de cada detalhe.']
 ];
-const WA='5555999069167';
 const $=s=>document.querySelector(s);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches; // movimento reduzido: desliga as animações
 
-document.querySelectorAll('.wa').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg||'Olá, Taís!');a.target='_blank';a.rel='noopener'});
+// Os links de WhatsApp já vêm prontos no HTML (wa.me/5555999069167?text=...), funcionam mesmo sem JS.
 
 const menu=$('#menu'),nav=$('#nav');
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
@@ -48,26 +47,16 @@ const TM='<svg class="tm" viewBox="0 0 46 45" aria-hidden="true"><rect width="17
 // Nome no estilo da marca: primeira palavra em negrito ("Casa Las Piedras")
 const nm=n=>{const [a,...r]=n.split(' ');return `<b>${a}</b> ${r.join(' ')}`};
 
-$('#grid').innerHTML=P.map(p=>`<button class="card ${p.size}" id="p-${p.id}" data-k="${p.kind}" data-id="${p.id}" aria-label="Abrir fotos de ${p.name}">
- <span class="ph"><img src="img/${p.imgs[0][0]}.jpg" alt="${p.name} — ${p.imgs[0][1]}" loading="lazy"><span class="count">${p.imgs.length} fotos</span>
-  <span class="sqr"><span class="nm">${nm(p.name)}</span><span class="go">Ver projeto →</span>${TM}</span></span>
- <span class="meta"><span class="kind">${p.kind}</span><span>${p.place} · ${p.year}</span></span></button>`).join('');
-
-const kinds=['Todos',...new Set(P.map(p=>p.kind))];
-$('#filters').innerHTML=kinds.map((k,i)=>`<button aria-pressed="${i===0}" data-f="${k}">${k}</button>`).join('');
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  document.querySelectorAll('.card').forEach(c=>c.hidden=!(b.dataset.f==='Todos'||c.dataset.k===b.dataset.f))});
-
-$('#svcs').innerHTML=S.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p><a class="wa" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá, Taís! Vim pelo site e tenho interesse em '+s[0].toLowerCase()+'.')}" target="_blank" rel="noopener">Pedir orçamento</a></li>`).join('');
-$('#steps').innerHTML=T.map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
 
 const lb=$('#lb'),track=$('#track');let cur=null,idx=0;
 const pos=()=>{$('#lb-n').textContent=(idx+1)+' / '+cur.imgs.length;[...track.children].forEach((f,i)=>f.classList.toggle('on',i===idx))};
 const go=i=>{idx=Math.max(0,Math.min(cur.imgs.length-1,i));track.children[idx].scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'});pos()};
 const open=id=>{cur=P.find(p=>p.id===id);idx=0;
  $('#lb-t').innerHTML=nm(cur.name);$('#lb-s').textContent=cur.kind+' · '+cur.place;$('#lb-d').textContent=cur.info;
- track.innerHTML=cur.imgs.map(m=>`<figure><img src="img/${m[0]}.jpg" alt="${cur.name} — ${m[1]}"></figure>`).join('');
+ track.innerHTML=cur.imgs.map(m=>`<figure><picture><source srcset="img/${m[0]}.webp" type="image/webp"><img src="img/${m[0]}.jpg" alt="${cur.name} — ${m[1]}" decoding="async"></picture></figure>`).join('');
  lb.showModal();track.scrollLeft=0;pos()};
 $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
 $('#lb-x').addEventListener('click',()=>{if(RM)return lb.close();lb.classList.add('out');setTimeout(()=>{lb.close();lb.classList.remove('out')},250)});

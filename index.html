@@ -4,8 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taís Finamor Arquitetura</title>
-<meta name="claude:search" content="Protótipo de site para um escritório de arquitetura: apresentação, portfólio de projetos residenciais, comerciais e de interiores com galerias de fotos, serviços, forma de trabalho e contato por WhatsApp. Visual editorial claro, tons de madeira e pedra, tipografia serifada elegante e um acento verde-limão.">
 <meta name="description" content="Arquitetura pensada para ser vivida, não apenas vista. Projetos residenciais, comerciais e de interiores em Santiago/RS.">
+<meta name="theme-color" content="#f4f1ec">
+<meta http-equiv="content-language" content="pt-BR">
+<!-- Troque https://taisfinamor.vercel.app pelo domínio final (ex.: https://taisfinamor.com.br) quando ele existir -->
+<link rel="canonical" href="https://taisfinamor.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Taís Finamor Arquitetura">
+<meta property="og:title" content="Taís Finamor Arquitetura — Santiago/RS">
+<meta property="og:description" content="Arquitetura pensada para ser vivida, não apenas vista. Projetos residenciais, comerciais e de interiores.">
+<meta property="og:url" content="https://taisfinamor.vercel.app/">
+<meta property="og:image" content="https://taisfinamor.vercel.app/img/og-fachada2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fachada da Casa da Varanda ao entardecer, projeto de Taís Finamor Arquitetura">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/fachada2.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,7 +48,7 @@ setTimeout(function(){if(!window.TF_OK)document.documentElement.classList.remove
    <a href="#escritorio">Escritório</a>
    <a href="#servicos">Serviços</a>
    <a href="#contato">Contato</a>
-   <a class="btn lime wa" href="#" data-msg="Olá, Taís! Vim pelo site e gostaria de solicitar um orçamento.">Solicitar orçamento</a>
+   <a class="btn lime wa" href="https://wa.me/5555999069167?text=Ol%C3%A1%2C%20Ta%C3%ADs%21%20Vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener">Solicitar orçamento</a>
   </nav>
  </div>
 </header>
@@ -51,14 +69,14 @@ setTimeout(function(){if(!window.TF_OK)document.documentElement.classList.remove
   <h1><span class="ln"><span>Arquitetura</span></span> <span class="ln"><span>pensada para ser</span></span> <span class="ln"><span><em>vivida</em>, não</span></span> <span class="ln"><span>apenas vista.</span></span></h1>
   <p>Projetos que unem sensibilidade nas escolhas, rigor técnico e respeito à individualidade de quem vai habitar cada espaço.</p>
   <div class="cta">
-   <a class="btn lime wa" href="#" data-msg="Olá, Taís! Vim pelo site e gostaria de conversar sobre um projeto.">
+   <a class="btn lime wa" href="https://wa.me/5555999069167?text=Ol%C3%A1%2C%20Ta%C3%ADs%21%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.4-.2Z"/></svg>
     Conversar no WhatsApp</a>
    <a class="btn ghost" href="#projetos">Ver projetos</a>
   </div>
  </div>
  <figure>
-  <img src="img/fachada2.jpg" alt="Fachada da Casa da Varanda ao entardecer, com pedra, madeira e iluminação de jardim" fetchpriority="high">
+  <picture><source srcset="img/fachada2.webp" type="image/webp"><img src="img/fachada2.jpg" alt="Fachada da Casa da Varanda ao entardecer, com pedra, madeira e iluminação de jardim" width="1080" height="1350" fetchpriority="high"></picture>
   <figcaption><b>Casa da Varanda</b>Santa Maria, RS</figcaption>
  </figure>
 </section>
@@ -81,17 +99,38 @@ setTimeout(function(){if(!window.TF_OK)document.documentElement.classList.remove
     <h2>Projetos</h2>
     <p>Casas, apartamentos e espaços comerciais desenhados a partir de quem vai viver neles. Toque em um projeto para ver as fotos.</p>
    </div>
-   <div class="filters" id="filters" role="group" aria-label="Filtrar projetos"></div>
+   <div class="filters" id="filters" role="group" aria-label="Filtrar projetos"><button aria-pressed="true" data-f="Todos">Todos</button><button aria-pressed="false" data-f="Residencial">Residencial</button><button aria-pressed="false" data-f="Interiores">Interiores</button><button aria-pressed="false" data-f="Comercial">Comercial</button></div>
   </div>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid">
+   <button class="card big" id="p-varanda" data-k="Residencial" data-id="varanda" aria-label="Abrir fotos de Casa da Varanda">
+    <span class="ph"><picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" alt="Casa da Varanda — Acesso iluminado ao entardecer" width="1080" height="1350" loading="lazy" decoding="async"></picture><span class="count">5 fotos</span>
+     <span class="sqr"><span class="nm"><b>Casa</b> da Varanda</span><span class="go">Ver projeto →</span><svg class="tm" viewBox="0 0 46 45" aria-hidden="true"><rect width="17" height="14.5"/><path d="M31 0H46V14.5H30V25L12.3 45L0 35Z"/></svg></span></span>
+    <span class="meta"><span class="kind">Residencial</span><span>Santa Maria, RS · 2026</span></span>
+   </button>
+   <button class="card mid" id="p-baunilha" data-k="Interiores" data-id="baunilha" aria-label="Abrir fotos de Apê Baunilha">
+    <span class="ph"><picture><source srcset="img/baunilha_estar.webp" type="image/webp"><img src="img/baunilha_estar.jpg" alt="Apê Baunilha — Sala de estar" width="1080" height="1350" loading="lazy" decoding="async"></picture><span class="count">3 fotos</span>
+     <span class="sqr"><span class="nm"><b>Apê</b> Baunilha</span><span class="go">Ver projeto →</span><svg class="tm" viewBox="0 0 46 45" aria-hidden="true"><rect width="17" height="14.5"/><path d="M31 0H46V14.5H30V25L12.3 45L0 35Z"/></svg></span></span>
+    <span class="meta"><span class="kind">Interiores</span><span>Santiago, RS · Anuário ARQ 2027</span></span>
+   </button>
+   <button class="card mid wide" id="p-livi" data-k="Comercial" data-id="livi" aria-label="Abrir fotos de Livi Home">
+    <span class="ph"><picture><source srcset="img/livi_fachada.webp" type="image/webp"><img src="img/livi_fachada.jpg" alt="Livi Home — Fachada e vitrine" width="912" height="608" loading="lazy" decoding="async"></picture><span class="count">2 fotos</span>
+     <span class="sqr"><span class="nm"><b>Livi</b> Home</span><span class="go">Ver projeto →</span><svg class="tm" viewBox="0 0 46 45" aria-hidden="true"><rect width="17" height="14.5"/><path d="M31 0H46V14.5H30V25L12.3 45L0 35Z"/></svg></span></span>
+    <span class="meta"><span class="kind">Comercial</span><span>Santiago, RS · 2026</span></span>
+   </button>
+   <button class="card big" id="p-ernesto" data-k="Comercial" data-id="ernesto" aria-label="Abrir fotos de Ernesto Pizzeria">
+    <span class="ph"><picture><source srcset="img/ernesto_interior.webp" type="image/webp"><img src="img/ernesto_interior.jpg" alt="Ernesto Pizzeria — Salão" width="1080" height="1350" loading="lazy" decoding="async"></picture><span class="count">2 fotos</span>
+     <span class="sqr"><span class="nm"><b>Ernesto</b> Pizzeria</span><span class="go">Ver projeto →</span><svg class="tm" viewBox="0 0 46 45" aria-hidden="true"><rect width="17" height="14.5"/><path d="M31 0H46V14.5H30V25L12.3 45L0 35Z"/></svg></span></span>
+    <span class="meta"><span class="kind">Comercial</span><span>Santiago, RS · 2026</span></span>
+   </button>
+  </div>
  </div>
 </section>
 
 <section class="studio" id="escritorio">
  <div class="wrap">
   <div class="pics">
-   <div class="par"><img src="img/baunilha_cozinha.jpg" alt="Cozinha integrada do Apê Baunilha com madeira e bancada em pedra" loading="lazy"></div>
-   <img class="p2" src="img/baunilha_detalhe.jpg" alt="Detalhe com parede de pedra, bancada e plantas no Apê Baunilha" loading="lazy">
+   <div class="par"><picture><source srcset="img/baunilha_cozinha.webp" type="image/webp"><img src="img/baunilha_cozinha.jpg" alt="Cozinha integrada do Apê Baunilha com madeira e bancada em pedra" width="1080" height="1350" loading="lazy" decoding="async"></picture></div>
+   <picture><source srcset="img/baunilha_detalhe.webp" type="image/webp"><img class="p2" src="img/baunilha_detalhe.jpg" alt="Detalhe com parede de pedra, bancada e plantas no Apê Baunilha" width="1080" height="1350" loading="lazy" decoding="async"></picture>
    <div class="sig sqr" aria-hidden="true"><span class="nm"><b>Taís</b> Finamor</span><svg class="tm" viewBox="0 0 46 45"><rect width="17" height="14.5"/><path d="M31 0H46V14.5H30V25L12.3 45L0 35Z"/></svg></div>
   </div>
   <div class="body">
@@ -110,7 +149,12 @@ setTimeout(function(){if(!window.TF_OK)document.documentElement.classList.remove
 <section class="svc" id="servicos">
  <div class="wrap">
   <h2>Do primeiro traço ao último detalhe</h2>
-  <ul id="svcs"></ul>
+  <ul id="svcs">
+   <li><h3>Projeto arquitetônico</h3><p>Casas e edificações residenciais, do estudo de implantação ao projeto executivo.</p><a class="wa" href="https://wa.me/5555999069167?text=Ol%C3%A1%2C%20Ta%C3%ADs!%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20projeto%20arquitet%C3%B4nico." target="_blank" rel="noopener">Pedir orçamento</a></li>
+   <li><h3>Arquitetura comercial</h3><p>Lojas, restaurantes e consultórios que comunicam a essência da marca e acolhem o cliente.</p><a class="wa" href="https://wa.me/5555999069167?text=Ol%C3%A1%2C%20Ta%C3%ADs!%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20arquitetura%20comercial." target="_blank" rel="noopener">Pedir orçamento</a></li>
+   <li><h3>Design de interiores</h3><p>Ambientes completos: layout, marcenaria, iluminação, revestimentos e mobiliário.</p><a class="wa" href="https://wa.me/5555999069167?text=Ol%C3%A1%2C%20Ta%C3%ADs!%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20design%20de%20interiores." target="_blank" rel="noopener">Pedir orçamento</a></li>
+   <li><h3>Acompanhamento de obra</h3><p>Visitas técnicas e alinhamento com fornecedores para que o projeto saia do papel como foi pensado.</p><a class="wa" href="https://wa.me/5555999069167?text=Ol%C3%A1%2C%20Ta%C3%ADs!%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20acompanhamento%20de%20obra." target="_blank" rel="noopener">Pedir orçamento</a></li>
+  </ul>
  </div>
 </section>
 
@@ -118,7 +162,12 @@ setTimeout(function(){if(!window.TF_OK)document.documentElement.classList.remove
  <div class="wrap">
   <h2 id="how-t">Como funciona</h2>
   <p class="lead">Um processo claro, para você saber exatamente o que esperar em cada fase do projeto.</p>
-  <div class="steps" id="steps"></div>
+  <div class="steps" id="steps">
+   <div><b>Conversa inicial</b><span>Entendemos sua rotina, seus desejos e o momento de vida para o espaço.</span></div>
+   <div><b>Estudo preliminar</b><span>Primeiras soluções de layout, volumetria e atmosfera para validar a direção.</span></div>
+   <div><b>Projeto completo</b><span>Detalhamento técnico, imagens, especificações de materiais e marcenaria.</span></div>
+   <div><b>Acompanhamento</b><span>Suporte durante a obra e na escolha final de cada detalhe.</span></div>
+  </div>
   <small>Etapas de exemplo para o protótipo — ajustamos ao processo real do escritório.</small>
  </div>
 </section>
@@ -128,10 +177,10 @@ setTimeout(function(){if(!window.TF_OK)document.documentElement.classList.remove
   <div>
    <h2>Vamos conversar sobre o seu <em>espaço</em>?</h2>
    <p class="l">Conte um pouco sobre o seu projeto — casa, apartamento, loja ou consultório. Respondemos pelo WhatsApp com os próximos passos e o orçamento.</p>
-   <a class="btn lime wa" href="#" data-msg="Olá, Taís! Vim pelo site e gostaria de solicitar um orçamento.">Solicitar orçamento pelo WhatsApp</a>
+   <a class="btn lime wa" href="https://wa.me/5555999069167?text=Ol%C3%A1%2C%20Ta%C3%ADs%21%20Vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener">Solicitar orçamento pelo WhatsApp</a>
   </div>
   <dl>
-   <div><dt>WhatsApp</dt><dd><a class="wa" href="#" data-msg="Olá, Taís! Vim pelo site.">(55) 99906-9167</a></dd></div>
+   <div><dt>WhatsApp</dt><dd><a class="wa" href="https://wa.me/5555999069167?text=Ol%C3%A1%2C%20Ta%C3%ADs%21%20Vim%20pelo%20site." target="_blank" rel="noopener">(55) 99906-9167</a></dd></div>
    <div><dt>E-mail</dt><dd><a href="mailto:contato@taisfinamorarquitetura.com.br">contato@taisfinamorarquitetura.com.br</a></dd></div>
    <div><dt>Escritório</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Rua+Jo%C3%A3o+Escobar+Carpes+136+Santiago+RS" target="_blank" rel="noopener">Rua João Escobar Carpes, 136, sala 01<br>Santiago/RS</a></dd></div>
    <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/taisfinamorarquitetura/" target="_blank" rel="noopener">@taisfinamorarquitetura</a></dd></div>
@@ -145,7 +194,7 @@ setTimeout(function(){if(!window.TF_OK)document.documentElement.classList.remove
   <span>Site por <a href="#">3eTec</a></span>
  </div>
 </footer>
-<a class="btn lime fab wa" id="fab" href="#" data-msg="Olá, Taís! Vim pelo site e gostaria de solicitar um orçamento.">Solicitar orçamento no WhatsApp</a>
+<a class="btn lime fab wa" id="fab" href="https://wa.me/5555999069167?text=Ol%C3%A1%2C%20Ta%C3%ADs%21%20Vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener">Solicitar orçamento no WhatsApp</a>
 
 <dialog id="lb" aria-label="Galeria do projeto">
  <div class="lb">

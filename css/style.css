@@ -5,7 +5,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system
 h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(34px,5vw,52px)}
 p{margin:0}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
+picture{display:contents}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;font:600 15px Manrope,sans-serif;text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
@@ -93,6 +94,7 @@ nav .btn{min-height:42px;padding:0 18px;color:var(--ink)}
 .card .meta{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-top:14px;font-size:14px;color:var(--soft)}
 .card .kind{color:var(--wood);font-weight:600}
 .card[hidden]{display:none}
+@media(min-width:761px) and (max-width:1100px){.card.big,.card.mid{grid-column:span 6}}
 @media(max-width:760px){.card,.card.big,.card.mid{grid-column:1/-1}.card .ph{aspect-ratio:4/4.4}}
 .studio{background:var(--paper);border-block:1px solid var(--line)}
 .studio .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);padding-block:clamp(72px,10vw,128px);align-items:center}
@@ -184,11 +186,11 @@ dialog.out{opacity:0;transition:opacity .25s ease-in}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nm{font-family:Manrope,system-ui,sans-serif;font-weight:400;letter-spacing:-.015em;line-height:1.2}
 .nm b{font-weight:700}
-.sqr{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;justify-content:center;width:clamp(148px,44%,224px);aspect-ratio:1;padding:18px;background:var(--lime);color:var(--ink);border-radius:4px;text-align:left}
+.sqr{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;justify-content:center;width:clamp(132px,42%,224px);aspect-ratio:1;padding:18px;background:var(--lime);color:var(--ink);border-radius:4px;text-align:left}
 .sqr .nm{font-size:clamp(17px,1.7vw,21px)}
 .sqr .tm{position:absolute;left:16px;bottom:16px;width:22px;height:22px;fill:var(--ink)}
 .sqr .go{position:absolute;right:16px;bottom:16px;font-size:13px;font-weight:600}
-.card.wide .sqr{width:clamp(148px,34%,224px)}
+.card.wide .sqr{width:clamp(132px,34%,224px)}
 .sig{left:auto;right:-10px;top:28px;width:clamp(120px,32%,168px);padding:16px}
 .sig .nm{font-size:clamp(16px,1.5vw,19px)}
 @media(max-width:860px){.sig{right:12px;top:12px}}
