@@ -10,6 +10,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script>
+/* Ativa as animações de rolagem só se o js/main.js carregar; se falhar em 3s, tudo fica visível */
+document.documentElement.classList.add('js');
+setTimeout(function(){if(!window.TF_OK)document.documentElement.classList.remove('js')},3000);
+</script>
 </head>
 <body>
 
@@ -43,7 +48,7 @@
    </svg>
   </div>
   <span class="tag"><i></i>Residencial · Comercial · Interiores — Santiago/RS</span>
-  <h1>Arquitetura pensada para ser <em>vivida</em>, não apenas vista.</h1>
+  <h1><span class="ln"><span>Arquitetura</span></span> <span class="ln"><span>pensada para ser</span></span> <span class="ln"><span><em>vivida</em>, não</span></span> <span class="ln"><span>apenas vista.</span></span></h1>
   <p>Projetos que unem sensibilidade nas escolhas, rigor técnico e respeito à individualidade de quem vai habitar cada espaço.</p>
   <div class="cta">
    <a class="btn lime wa" href="#" data-msg="Olá, Taís! Vim pelo site e gostaria de conversar sobre um projeto.">
@@ -85,8 +90,8 @@
 <section class="studio" id="escritorio">
  <div class="wrap">
   <div class="pics">
-   <img src="img/baunilha_cozinha.jpg" alt="Cozinha integrada do Apê Baunilha com madeira e bancada em pedra" loading="lazy">
-   <img src="img/baunilha_detalhe.jpg" alt="Detalhe com parede de pedra, bancada e plantas no Apê Baunilha" loading="lazy">
+   <div class="par"><img src="img/baunilha_cozinha.jpg" alt="Cozinha integrada do Apê Baunilha com madeira e bancada em pedra" loading="lazy"></div>
+   <img class="p2" src="img/baunilha_detalhe.jpg" alt="Detalhe com parede de pedra, bancada e plantas no Apê Baunilha" loading="lazy">
    <div class="sig sqr" aria-hidden="true"><span class="nm"><b>Taís</b> Finamor</span><svg class="tm" viewBox="0 0 46 45"><rect width="17" height="14.5"/><path d="M31 0H46V14.5H30V25L12.3 45L0 35Z"/></svg></div>
   </div>
   <div class="body">

@@ -27,6 +27,7 @@ const T=[
 ];
 const WA='5555999069167';
 const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches; // movimento reduzido: desliga as animações
 
 document.querySelectorAll('.wa').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg||'Olá, Taís!');a.target='_blank';a.rel='noopener'});
 
@@ -35,7 +36,12 @@ menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.set
 nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
 
 const head=$('#top'),fab=$('#fab'),hero=$('#inicio'),contact=$('#contato');
-const onScroll=()=>{head.classList.toggle('on',scrollY>8);const h=hero.getBoundingClientRect().bottom<0,c=contact.getBoundingClientRect().top<innerHeight*.8;fab.classList.toggle('show',h&&!c)};
+let lastY=scrollY;
+const onScroll=()=>{const y=scrollY;head.classList.toggle('on',y>8);
+ // header: esconde ao descer, reaparece ao subir
+ if(!RM&&!nav.classList.contains('open')){if(y>lastY+4&&y>160)head.classList.add('hide');else if(y<lastY-4||y<160)head.classList.remove('hide')}
+ lastY=y;
+ const h=hero.getBoundingClientRect().bottom<0,c=contact.getBoundingClientRect().top<innerHeight*.8;fab.classList.toggle('show',h&&!c)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 const TM='<svg class="tm" viewBox="0 0 46 45" aria-hidden="true"><rect width="17" height="14.5"/><path d="M31 0H46V14.5H30V25L12.3 45L0 35Z"/></svg>';
@@ -57,17 +63,51 @@ $('#svcs').innerHTML=S.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p><a class="wa" h
 $('#steps').innerHTML=T.map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
 
 const lb=$('#lb'),track=$('#track');let cur=null,idx=0;
-const pos=()=>{$('#lb-n').textContent=(idx+1)+' / '+cur.imgs.length};
-const go=i=>{idx=Math.max(0,Math.min(cur.imgs.length-1,i));track.children[idx].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});pos()};
+const pos=()=>{$('#lb-n').textContent=(idx+1)+' / '+cur.imgs.length;[...track.children].forEach((f,i)=>f.classList.toggle('on',i===idx))};
+const go=i=>{idx=Math.max(0,Math.min(cur.imgs.length-1,i));track.children[idx].scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'});pos()};
 const open=id=>{cur=P.find(p=>p.id===id);idx=0;
  $('#lb-t').innerHTML=nm(cur.name);$('#lb-s').textContent=cur.kind+' · '+cur.place;$('#lb-d').textContent=cur.info;
  track.innerHTML=cur.imgs.map(m=>`<figure><img src="img/${m[0]}.jpg" alt="${cur.name} — ${m[1]}"></figure>`).join('');
  lb.showModal();track.scrollLeft=0;pos()};
 $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
-$('#lb-x').addEventListener('click',()=>lb.close());
+$('#lb-x').addEventListener('click',()=>{if(RM)return lb.close();lb.classList.add('out');setTimeout(()=>{lb.close();lb.classList.remove('out')},250)});
 $('#lb-p').addEventListener('click',()=>go(idx-1));
 $('#lb-f').addEventListener('click',()=>go(idx+1));
 track.addEventListener('scroll',()=>{if(!cur)return;const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==idx){idx=i;pos()}},{passive:true});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)});
 document.querySelector('.award a').addEventListener('click',e=>{e.preventDefault();open('baunilha')});
+
+/* ---------- Animações ao rolar ---------- */
+// Reveal em cascata: fade + translateY(24px). Atraso pelo índice entre irmãos.
+const groups=['section h2','.work .head p','.card','.svc li','.steps>div','.how .lead','.studio .pics','.studio blockquote','.studio .body>p','.vals>div','.award .wrap>*','.contact .wrap>*'];
+const io='IntersectionObserver' in window&&!RM&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.12});
+if(io){
+ document.querySelectorAll(groups.join(',')).forEach(el=>{
+  if(el.closest('.hero')||el.parentElement.closest('.rv'))return; // evita reveal dentro de reveal
+  const sib=[...el.parentElement.children].filter(x=>x.matches(groups.join(',')));
+  el.style.setProperty('--d',Math.min(sib.indexOf(el),5)*.09+'s');
+  el.classList.add('rv');io.observe(el)});
+}
+
+// Anuário: o 8 conta de 0 a 8 quando entra na tela
+const n8=$('#count8');
+if(!RM&&'IntersectionObserver' in window){
+ n8.textContent='0';
+ const o8=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o8.disconnect();
+  const t0=performance.now(),D=1400;
+  const tick=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);n8.textContent=Math.round(e*8);if(k<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick)},{threshold:.6});
+ o8.observe(n8);
+}
+
+// Parallax sutil nas fotos do Escritório (só desktop)
+const pics=$('.studio .pics'),mq=matchMedia('(min-width: 861px) and (hover: hover)');
+let ticking=false;
+const par=()=>{ticking=false;const r=pics.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ const k=(r.top+r.height/2-innerHeight/2)/innerHeight; // -1..1 aprox.
+ pics.style.setProperty('--py',(k*-36).toFixed(1)+'px');pics.style.setProperty('--py2',(k*24).toFixed(1)+'px')};
+const setPx=()=>{const on=mq.matches&&!RM;document.documentElement.classList.toggle('px',on);if(on)par()};
+if(!RM){addEventListener('scroll',()=>{if(mq.matches&&!ticking){ticking=true;requestAnimationFrame(par)}},{passive:true});mq.addEventListener('change',setPx);setPx()}
+
+window.TF_OK=true;
 }
