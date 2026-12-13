@@ -20,8 +20,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(244,241,236,.96);border-
 header.on{border-color:var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.mark{width:38px;height:38px;border-radius:50%;background:var(--lime);display:grid;place-items:center;flex:none}
-.mark svg{width:18px;height:18px}
+.mark{width:38px;height:38px;border-radius:4px;background:var(--lime);display:grid;place-items:center;flex:none}
+.mark svg{width:21px;height:21px;fill:var(--ink);margin:1px 0 0 1px}
 .logo b{display:block;font:400 22px/1 "Instrument Serif",serif;letter-spacing:.01em}
 .logo small{display:block;font-size:11px;color:var(--soft);margin-top:3px;letter-spacing:.08em}
 nav{display:flex;gap:28px;align-items:center}
@@ -39,6 +39,14 @@ nav .btn{min-height:42px;padding:0 18px;color:var(--ink)}
 }
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:calc(100svh - 72px);max-height:900px}
 .hero .txt{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:48px clamp(18px,5vw,72px) 48px max(clamp(18px,4vw,40px),calc((100vw - 1240px)/2 + 40px))}
+.hlogo{position:relative;width:136px;aspect-ratio:1;flex:none;z-index:2}
+.hlogo .sq{position:absolute;inset:0;background:var(--lime);border-radius:4px}
+.hlogo svg{position:relative;display:block;width:100%;height:100%;fill:var(--ink)}
+.hlogo text{font:700 6px Manrope,Arial,sans-serif}
+@media(min-width:861px){
+ .hero .txt h1{font-size:min(clamp(44px,6.2vw,84px),8.8vh)}
+ @media(max-height:820px){.hlogo{width:96px}.hero .txt{gap:20px;padding-block:28px}}
+}
 .hero .tag{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
 .hero .tag i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px #c4c91f}
 .hero h1{font-size:clamp(44px,6.2vw,84px);line-height:1}
@@ -46,14 +54,16 @@ nav .btn{min-height:42px;padding:0 18px;color:var(--ink)}
 .hero p{font-size:18px;color:var(--soft);max-width:44ch}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero figure{margin:0;position:relative;overflow:hidden;background:var(--stone)}
-.hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:zoom 14s ease-out both}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:zoom 14s ease-out both}
 .hero figcaption{position:absolute;left:20px;bottom:20px;background:var(--paper);padding:10px 14px;border-radius:6px;font-size:13px;line-height:1.35}
 .hero figcaption b{display:block;font-weight:600}
 @keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media(max-width:860px){
  .hero{grid-template-columns:1fr;max-height:none;min-height:0}
  .hero figure{order:-1;height:62svh}
- .hero .txt{padding:36px 18px 48px;gap:22px}
+ .hero .txt{padding:0 18px 48px;gap:22px}
+ .hero figcaption{top:16px;bottom:auto;left:16px}
+ .hlogo{width:96px;margin-top:-48px;box-shadow:0 0 0 6px var(--bg);border-radius:4px}
  .hero p{font-size:17px}
 }
 .award{background:var(--night);color:#f1ede6}
@@ -155,3 +165,13 @@ dialog::backdrop{background:#121110}
 .lb-bot .nav{display:flex;gap:8px;align-items:center}
 .lb-bot .pos{font-size:14px;min-width:4.5em;text-align:center}
 @media(max-width:600px){.lb-bot{flex-direction:column;align-items:stretch}.lb-bot .nav{justify-content:space-between}}
+
+/* ---------- Logo da hero: entrada ---------- */
+.hlogo .sq{animation:sqIn .9s cubic-bezier(.2,.7,.2,1) .1s both;transform-origin:50% 50%}
+.hlogo .t1{animation:t1In .7s cubic-bezier(.2,.7,.2,1) .55s both}
+.hlogo .t2{animation:t2In .8s cubic-bezier(.2,.7,.2,1) .7s both}
+.hlogo .t3{animation:fadeUp .6s ease-out 1.05s both}
+@keyframes sqIn{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:none}}
+@keyframes t1In{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes t2In{from{opacity:0;transform:translate(8px,-8px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
