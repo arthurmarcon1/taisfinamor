@@ -23,4 +23,12 @@ python3 -m http.server 8000
 3. Framework Preset: **Other**. Deixe Build Command e Output Directory vazios.
 4. **Deploy**. Cada `git push` na `main` publica uma nova versão.
 
-Os projetos, serviços e etapas ficam nos arrays `P`, `S` e `T` no início de `js/main.js`. O número do WhatsApp fica em `WA`.
+**Depois do primeiro deploy:** o `index.html` aponta o compartilhamento (Open Graph) para
+`https://taisfinamor.vercel.app`. Se a Vercel der outro endereço, ou quando houver domínio próprio,
+troque esse endereço nas linhas `canonical`, `og:url` e `og:image` do `<head>`.
+
+## Editar conteúdo
+
+- **Projetos:** o card fica no `index.html` (seção `#projetos`); as fotos e o texto da galeria ficam no array `P` em `js/main.js` (mesmo `id`).
+- **Fotos novas:** coloque o `.jpg` em `img/` e gere também o `.webp` (ex.: `cwebp -q 78 foto.jpg -o foto.webp` ou squoosh.app).
+- **WhatsApp:** os links `wa.me/5555999069167?text=...` estão direto no HTML.
