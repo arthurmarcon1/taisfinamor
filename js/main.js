@@ -1,0 +1,68 @@
+{
+const P=[
+ {id:'varanda',name:'Casa da Varanda',place:'Santa Maria, RS',kind:'Residencial',year:'2026',size:'big',
+  info:'Cerca de 370 m², com área social que se abre para o jardim e transforma a varanda numa extensão da casa. Madeira, pedra, vidro e vegetação. Em parceria com o Estúdio Vértice.',
+  imgs:[['hero','Acesso iluminado ao entardecer'],['fachada2','Fachada ao entardecer'],['fachada1','Fachada com volumes em madeira e pedra'],['varanda_estar','Estar integrado ao jardim'],['varanda_escada','Escada e cozinha']]},
+ {id:'baunilha',name:'Apê Baunilha',place:'Santiago, RS',kind:'Interiores',year:'Anuário ARQ 2027',size:'mid',
+  info:'Criado para um novo momento de vida dos moradores: paleta clara e neutra, madeira, pedra e plantas, e cozinha parcialmente integrada às áreas sociais.',
+  imgs:[['baunilha_estar','Sala de estar'],['baunilha_cozinha','Cozinha integrada'],['baunilha_detalhe','Detalhe em pedra']]},
+ {id:'livi',name:'Livi Home',place:'Santiago, RS',kind:'Comercial',year:'2026',size:'mid wide',
+  info:'Loja pensada para traduzir delicadeza, conforto e sofisticação: fachada com vitrine generosa, iluminação suave e madeira como base para os produtos.',
+  imgs:[['livi_fachada','Fachada e vitrine'],['livi_interior','Área de exposição']]},
+ {id:'ernesto',name:'Ernesto Pizzeria',place:'Santiago, RS',kind:'Comercial',year:'2026',size:'big',
+  info:'Projeto de arquitetura comercial com marcenaria, pedra e iluminação quente criando uma atmosfera acolhedora para receber.',
+  imgs:[['ernesto_interior','Salão'],['ernesto_fachada','Fachada à noite']]}
+];
+const S=[
+ ['Projeto arquitetônico','Casas e edificações residenciais, do estudo de implantação ao projeto executivo.','Residencial'],
+ ['Arquitetura comercial','Lojas, restaurantes e consultórios que comunicam a essência da marca e acolhem o cliente.','Comercial'],
+ ['Design de interiores','Ambientes completos: layout, marcenaria, iluminação, revestimentos e mobiliário.','Interiores'],
+ ['Acompanhamento de obra','Visitas técnicas e alinhamento com fornecedores para que o projeto saia do papel como foi pensado.','Obra']
+];
+const T=[
+ ['Conversa inicial','Entendemos sua rotina, seus desejos e o momento de vida para o espaço.'],
+ ['Estudo preliminar','Primeiras soluções de layout, volumetria e atmosfera para validar a direção.'],
+ ['Projeto completo','Detalhamento técnico, imagens, especificações de materiais e marcenaria.'],
+ ['Acompanhamento','Suporte durante a obra e na escolha final de cada detalhe.']
+];
+const WA='5555999069167';
+const $=s=>document.querySelector(s);
+
+document.querySelectorAll('.wa').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg||'Olá, Taís!');a.target='_blank';a.rel='noopener'});
+
+const menu=$('#menu'),nav=$('#nav');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+
+const head=$('#top'),fab=$('#fab'),hero=$('#inicio'),contact=$('#contato');
+const onScroll=()=>{head.classList.toggle('on',scrollY>8);const h=hero.getBoundingClientRect().bottom<0,c=contact.getBoundingClientRect().top<innerHeight*.8;fab.classList.toggle('show',h&&!c)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+$('#grid').innerHTML=P.map(p=>`<button class="card ${p.size}" id="p-${p.id}" data-k="${p.kind}" data-id="${p.id}" aria-label="Abrir fotos de ${p.name}">
+ <div class="ph"><img src="img/${p.imgs[0][0]}.jpg" alt="${p.name} — ${p.imgs[0][1]}" loading="lazy"><span class="count">${p.imgs.length} fotos</span></div>
+ <div class="meta"><div><h3>${p.name}</h3><div class="kind">${p.kind}</div></div><span>${p.place}<br>${p.year}</span></div></button>`).join('');
+
+const kinds=['Todos',...new Set(P.map(p=>p.kind))];
+$('#filters').innerHTML=kinds.map((k,i)=>`<button aria-pressed="${i===0}" data-f="${k}">${k}</button>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('.card').forEach(c=>c.hidden=!(b.dataset.f==='Todos'||c.dataset.k===b.dataset.f))});
+
+$('#svcs').innerHTML=S.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p><a class="wa" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá, Taís! Vim pelo site e tenho interesse em '+s[0].toLowerCase()+'.')}" target="_blank" rel="noopener">Pedir orçamento</a></li>`).join('');
+$('#steps').innerHTML=T.map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+
+const lb=$('#lb'),track=$('#track');let cur=null,idx=0;
+const pos=()=>{$('#lb-n').textContent=(idx+1)+' / '+cur.imgs.length};
+const go=i=>{idx=Math.max(0,Math.min(cur.imgs.length-1,i));track.children[idx].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});pos()};
+const open=id=>{cur=P.find(p=>p.id===id);idx=0;
+ $('#lb-t').textContent=cur.name;$('#lb-s').textContent=cur.kind+' · '+cur.place;$('#lb-d').textContent=cur.info;
+ track.innerHTML=cur.imgs.map(m=>`<figure><img src="img/${m[0]}.jpg" alt="${cur.name} — ${m[1]}"></figure>`).join('');
+ lb.showModal();track.scrollLeft=0;pos()};
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
+$('#lb-x').addEventListener('click',()=>lb.close());
+$('#lb-p').addEventListener('click',()=>go(idx-1));
+$('#lb-f').addEventListener('click',()=>go(idx+1));
+track.addEventListener('scroll',()=>{if(!cur)return;const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==idx){idx=i;pos()}},{passive:true});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)});
+document.querySelector('.award a').addEventListener('click',e=>{e.preventDefault();open('baunilha')});
+}

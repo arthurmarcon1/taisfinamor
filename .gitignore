@@ -1,0 +1,13 @@
+# Arquivos de origem (as fotos já estão em img/)
+taisfinamor-site.zip
+taisfinamor-fotos.json
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vercel
+.vercel
+node_modules/
