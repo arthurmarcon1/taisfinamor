@@ -68,7 +68,7 @@ nav .btn{min-height:42px;padding:0 18px;color:var(--ink)}
 }
 .award{background:var(--night);color:#f1ede6}
 .award .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center;padding-block:36px}
-.award .n{font:400 clamp(64px,9vw,112px)/.85 "Instrument Serif",serif;color:var(--lime)}
+.award .n{display:grid;place-items:center;width:clamp(96px,11vw,136px);aspect-ratio:1;background:var(--lime);color:var(--ink);border-radius:4px;font:400 clamp(64px,8vw,100px)/1 "Instrument Serif",serif;padding-top:.06em}
 .award h2{font-size:clamp(26px,3.2vw,38px)}
 .award p{color:#bdb6ab;margin-top:8px;max-width:60ch}
 .award a{color:#f1ede6;font-size:15px;white-space:nowrap}
@@ -80,22 +80,21 @@ nav .btn{min-height:42px;padding:0 18px;color:var(--ink)}
 .filters button{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:transparent;font:500 15px Manrope,sans-serif;color:var(--soft);cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-.card{grid-column:span 6;cursor:pointer;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit}
+.card{grid-column:span 6;display:flex;flex-direction:column;align-self:start;cursor:pointer;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit}
 .card.big{grid-column:span 7}.card.mid{grid-column:span 5}
 .card .ph{position:relative;overflow:hidden;border-radius:8px;background:var(--stone);aspect-ratio:4/5}
 .card.wide .ph{aspect-ratio:4/3}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card:hover img{transform:scale(1.04)}
 .card .count{position:absolute;right:12px;top:12px;background:var(--paper);border-radius:6px;padding:5px 10px;font-size:13px;font-weight:600}
-.card .meta{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-top:16px}
-.card h3{font-size:clamp(26px,2.8vw,34px)}
-.card .meta span{font-size:14px;color:var(--soft);text-align:right}
-.card .kind{font-size:14px;color:var(--wood);margin-top:4px;font-weight:500}
+.card .ph{display:block;width:100%}
+.card .meta{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-top:14px;font-size:14px;color:var(--soft)}
+.card .kind{color:var(--wood);font-weight:600}
 .card[hidden]{display:none}
 @media(max-width:760px){.card,.card.big,.card.mid{grid-column:1/-1}.card .ph{aspect-ratio:4/4.4}}
 .studio{background:var(--paper);border-block:1px solid var(--line)}
 .studio .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);padding-block:clamp(72px,10vw,128px);align-items:center}
-.studio .pics{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:end}
+.studio .pics{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:end}
 .studio .pics img{border-radius:8px;width:100%;object-fit:cover}
 .studio .pics img:first-child{aspect-ratio:4/5}
 .studio .pics img:last-child{aspect-ratio:3/4;margin-bottom:48px}
@@ -152,7 +151,7 @@ dialog{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max
 dialog::backdrop{background:#121110}
 .lb{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
 .lb-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,3vw,32px)}
-.lb-top h3{font-size:clamp(24px,3vw,34px)}
+.lb-top h3{font-size:clamp(19px,2.2vw,24px)}
 .lb-top p{font-size:14px;color:#a8a196;margin-top:2px}
 .lb button{background:transparent;border:1px solid #4a463f;color:#f1ede6;width:44px;height:44px;border-radius:6px;cursor:pointer;font-size:20px;flex:none}
 .lb button:hover{border-color:var(--lime);color:var(--lime)}
@@ -175,3 +174,16 @@ dialog::backdrop{background:#121110}
 @keyframes t1In{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 @keyframes t2In{from{opacity:0;transform:translate(8px,-8px)}to{opacity:1;transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- Quadrados da marca + nomes "Casa Las Piedras" ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nm{font-family:Manrope,system-ui,sans-serif;font-weight:400;letter-spacing:-.015em;line-height:1.2}
+.nm b{font-weight:700}
+.sqr{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;justify-content:center;width:clamp(148px,44%,224px);aspect-ratio:1;padding:18px;background:var(--lime);color:var(--ink);border-radius:4px;text-align:left}
+.sqr .nm{font-size:clamp(17px,1.7vw,21px)}
+.sqr .tm{position:absolute;left:16px;bottom:16px;width:22px;height:22px;fill:var(--ink)}
+.sqr .go{position:absolute;right:16px;bottom:16px;font-size:13px;font-weight:600}
+.card.wide .sqr{width:clamp(148px,34%,224px)}
+.sig{left:auto;right:-10px;top:28px;width:clamp(120px,32%,168px);padding:16px}
+.sig .nm{font-size:clamp(16px,1.5vw,19px)}
+@media(max-width:860px){.sig{right:12px;top:12px}}

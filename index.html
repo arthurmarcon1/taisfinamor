@@ -60,9 +60,9 @@
 
 <section class="award" aria-label="Reconhecimento">
  <div class="wrap">
-  <span class="n">8</span>
+  <span class="n" aria-hidden="true"><span id="count8">8</span></span>
   <div>
-   <h2>anos consecutivos nas páginas do Anuário ARQ</h2>
+   <h2><span class="sr">8 </span>anos consecutivos nas páginas do Anuário ARQ</h2>
    <p>A publicação reúne grandes nomes da arquitetura gaúcha. Na edição 2027, o escritório está presente com o Apê Baunilha.</p>
   </div>
   <a href="#p-baunilha">Ver o Apê Baunilha →</a>
@@ -87,6 +87,7 @@
   <div class="pics">
    <img src="img/baunilha_cozinha.jpg" alt="Cozinha integrada do Apê Baunilha com madeira e bancada em pedra" loading="lazy">
    <img src="img/baunilha_detalhe.jpg" alt="Detalhe com parede de pedra, bancada e plantas no Apê Baunilha" loading="lazy">
+   <div class="sig sqr" aria-hidden="true"><span class="nm"><b>Taís</b> Finamor</span><svg class="tm" viewBox="0 0 46 45"><rect width="17" height="14.5"/><path d="M31 0H46V14.5H30V25L12.3 45L0 35Z"/></svg></div>
   </div>
   <div class="body">
    <blockquote>“Toda grande transformação começa com um espaço vazio.”</blockquote>
@@ -143,7 +144,7 @@
 
 <dialog id="lb" aria-label="Galeria do projeto">
  <div class="lb">
-  <div class="lb-top"><div><h3 id="lb-t"></h3><p id="lb-s"></p></div><button id="lb-x" aria-label="Fechar galeria">✕</button></div>
+  <div class="lb-top"><div><h3 id="lb-t" class="nm"></h3><p id="lb-s"></p></div><button id="lb-x" aria-label="Fechar galeria">✕</button></div>
   <div class="track" id="track"></div>
   <div class="lb-bot"><p class="txt" id="lb-d"></p><div class="nav"><button id="lb-p" aria-label="Foto anterior">←</button><span class="pos" id="lb-n"></span><button id="lb-f" aria-label="Próxima foto">→</button></div></div>
  </div>

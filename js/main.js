@@ -38,9 +38,14 @@ const head=$('#top'),fab=$('#fab'),hero=$('#inicio'),contact=$('#contato');
 const onScroll=()=>{head.classList.toggle('on',scrollY>8);const h=hero.getBoundingClientRect().bottom<0,c=contact.getBoundingClientRect().top<innerHeight*.8;fab.classList.toggle('show',h&&!c)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
+const TM='<svg class="tm" viewBox="0 0 46 45" aria-hidden="true"><rect width="17" height="14.5"/><path d="M31 0H46V14.5H30V25L12.3 45L0 35Z"/></svg>';
+// Nome no estilo da marca: primeira palavra em negrito ("Casa Las Piedras")
+const nm=n=>{const [a,...r]=n.split(' ');return `<b>${a}</b> ${r.join(' ')}`};
+
 $('#grid').innerHTML=P.map(p=>`<button class="card ${p.size}" id="p-${p.id}" data-k="${p.kind}" data-id="${p.id}" aria-label="Abrir fotos de ${p.name}">
- <div class="ph"><img src="img/${p.imgs[0][0]}.jpg" alt="${p.name} — ${p.imgs[0][1]}" loading="lazy"><span class="count">${p.imgs.length} fotos</span></div>
- <div class="meta"><div><h3>${p.name}</h3><div class="kind">${p.kind}</div></div><span>${p.place}<br>${p.year}</span></div></button>`).join('');
+ <span class="ph"><img src="img/${p.imgs[0][0]}.jpg" alt="${p.name} — ${p.imgs[0][1]}" loading="lazy"><span class="count">${p.imgs.length} fotos</span>
+  <span class="sqr"><span class="nm">${nm(p.name)}</span><span class="go">Ver projeto →</span>${TM}</span></span>
+ <span class="meta"><span class="kind">${p.kind}</span><span>${p.place} · ${p.year}</span></span></button>`).join('');
 
 const kinds=['Todos',...new Set(P.map(p=>p.kind))];
 $('#filters').innerHTML=kinds.map((k,i)=>`<button aria-pressed="${i===0}" data-f="${k}">${k}</button>`).join('');
@@ -55,7 +60,7 @@ const lb=$('#lb'),track=$('#track');let cur=null,idx=0;
 const pos=()=>{$('#lb-n').textContent=(idx+1)+' / '+cur.imgs.length};
 const go=i=>{idx=Math.max(0,Math.min(cur.imgs.length-1,i));track.children[idx].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});pos()};
 const open=id=>{cur=P.find(p=>p.id===id);idx=0;
- $('#lb-t').textContent=cur.name;$('#lb-s').textContent=cur.kind+' · '+cur.place;$('#lb-d').textContent=cur.info;
+ $('#lb-t').innerHTML=nm(cur.name);$('#lb-s').textContent=cur.kind+' · '+cur.place;$('#lb-d').textContent=cur.info;
  track.innerHTML=cur.imgs.map(m=>`<figure><img src="img/${m[0]}.jpg" alt="${cur.name} — ${m[1]}"></figure>`).join('');
  lb.showModal();track.scrollLeft=0;pos()};
 $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
