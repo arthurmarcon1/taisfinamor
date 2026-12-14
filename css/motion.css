@@ -22,6 +22,7 @@
 /* posições: saindo pelas bordas, atrás do conteúdo */
 .studio,.work,.contact{position:relative}
 .contact{overflow:hidden}
+.studio,.work{overflow-x:clip}
 .studio>.wrap,.work>.wrap,.contact>.wrap{position:relative;z-index:1}
 .f-studio{left:-64px;top:clamp(40px,8vw,96px);width:clamp(200px,20vw,270px);--r:8deg}
 .f-work{right:-60px;top:-18px;width:clamp(200px,19vw,260px);--r:-6deg;--to:100% 0%}
