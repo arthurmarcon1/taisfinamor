@@ -31,5 +31,29 @@ run('progresso',()=>{
  onScrollFns.push(()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max>0?clamp(scrollY/max):0})`});
 });
 
+/* ---------- 3. h2 palavra por palavra ---------- */
+run('titulos',()=>{
+ $$('section h2').forEach(h=>{
+  let i=0;const wrap=node=>{const w=document.createElement('span'),inn=document.createElement('span');
+   w.className='w';inn.style.setProperty('--i',i++);w.append(inn);inn.append(node);return w};
+  [...h.childNodes].forEach(n=>{
+   if(n.nodeType===3){ // texto: separa em palavras, mantendo os espaços
+    const frag=document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;frag.append(/^\s+$/.test(t)?document.createTextNode(t):wrap(document.createTextNode(t)))});
+    h.replaceChild(frag,n);
+   }else if(n.nodeType===1&&!n.classList.contains('sr')){const ph=document.createComment('');h.replaceChild(ph,n);h.replaceChild(wrap(n),ph)}
+  });
+  h.style.setProperty('--u',(i*60+700)+'ms'); // sublinhado depois da última palavra
+ });
+ seen($$('section h2'),h=>h.classList.add('in'));
+});
+
+/* ---------- 4. Linhas que se desenham ---------- */
+run('linhas',()=>{
+ const els=$$('.svc ul,.svc li,.contact dl,.contact dl>div,.studio .vals');
+ els.forEach(el=>{const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(sib,6)*90+'ms')});
+ seen(els,el=>el.classList.add('lin'),{rootMargin:'0px 0px -6% 0px',threshold:0});
+});
+
 ask();
 })();
