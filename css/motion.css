@@ -5,20 +5,32 @@
    ========================================================= */
 :root{--ease:cubic-bezier(.2,.7,.2,1)}
 
-/* ---------- 1. Desenho técnico (fachada no contato) ---------- */
-.sketch{position:absolute;pointer-events:none;fill:none;stroke-width:1;stroke-linecap:butt}
-.sketch path{vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
-.sketch text{stroke:none;font:500 11px Manrope,sans-serif;letter-spacing:.08em}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-
-.contact{position:relative;overflow:hidden}
-.contact .wrap{position:relative;z-index:1}
-.facade{right:max(-40px,calc((100vw - 1240px)/2 - 40px));bottom:0;width:min(460px,88vw);height:auto;aspect-ratio:600/320;stroke:#f1ede6;opacity:.12}
-.facade text{fill:#f1ede6}
-.mo .facade path{stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease);transition-delay:calc(var(--i) * 45ms)}
-.mo .facade text{opacity:0;transition:opacity 1s ease-out 1.4s}
-.mo .facade.in path{stroke-dashoffset:0}
-.mo .facade.in text{opacity:1}
+/* ---------- 1. Flores ilustradas (traço fino, detalhes em verde-limão) ---------- */
+.flora{position:absolute;z-index:0;pointer-events:none;height:auto;color:#1c1b18;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;
+ transform:rotate(var(--r,0deg));transform-origin:var(--to,50% 100%);animation:sway 6s ease-in-out infinite alternate}
+.flora path{vector-effect:non-scaling-stroke}
+.flora .st{stroke-dasharray:1;stroke-dashoffset:0}
+.flora .lm{fill:var(--lime)}
+.flora circle.lm{stroke:none}
+.flora.dark{color:rgba(241,237,230,.6)}
+@keyframes sway{from{transform:rotate(calc(var(--r,0deg) - 1.5deg))}to{transform:rotate(calc(var(--r,0deg) + 1.5deg))}}
+/* desenha quando entra na tela; o verde-limão aparece logo depois, com um pequeno scale */
+.mo .flora .st{stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease);transition-delay:calc(var(--i,0) * 15ms)}
+.mo .flora .lm{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:50% 50%;transition:opacity .5s ease,transform .8s var(--ease);transition-delay:calc(1.3s + var(--j,0) * 60ms)}
+.mo .flora.in .st{stroke-dashoffset:0}
+.mo .flora.in .lm{opacity:1;transform:none}
+/* posições: saindo pelas bordas, atrás do conteúdo */
+.studio,.work,.contact{position:relative}
+.contact{overflow:hidden}
+.studio>.wrap,.work>.wrap,.contact>.wrap{position:relative;z-index:1}
+.f-studio{left:-64px;top:clamp(40px,8vw,96px);width:clamp(200px,20vw,270px);--r:8deg}
+.f-work{right:-60px;top:-18px;width:clamp(200px,19vw,260px);--r:-6deg;--to:100% 0%}
+.f-contact{right:-70px;bottom:-70px;width:clamp(180px,17vw,230px);--r:-12deg}
+@media(max-width:760px){
+ .f-studio{display:none}
+ .f-work{width:150px;right:-44px;top:-6px}
+ .f-contact{width:120px;right:-28px;bottom:-22px}
+}
 
 /* ---------- 2. Barra de progresso ---------- */
 .prog{position:fixed;left:0;top:0;z-index:60;width:100%;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}

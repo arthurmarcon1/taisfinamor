@@ -22,8 +22,8 @@ const seen=(els,cb,opts={rootMargin:'0px 0px -10% 0px',threshold:.15})=>{
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cb(e.target);io.unobserve(e.target)}}),opts);
  els.forEach(el=>io.observe(el))};
 
-/* ---------- 1. Fachada do contato desenha ao entrar na tela ---------- */
-run('fachada',()=>seen($$('.facade'),el=>el.classList.add('in'),{threshold:.2}));
+/* ---------- 1. Flores: desenham ao entrar na tela ---------- */
+run('flores',()=>seen($$('.flora'),el=>el.classList.add('in'),{threshold:.2}));
 
 /* ---------- 2. Barra de progresso ---------- */
 run('progresso',()=>{
