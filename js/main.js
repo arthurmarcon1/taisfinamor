@@ -31,7 +31,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches; // movimento re
 // Os links de WhatsApp já vêm prontos no HTML (wa.me/5555999069167?text=...), funcionam mesmo sem JS.
 
 const menu=$('#menu'),nav=$('#nav');
-menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);if(typeof onScroll==='function')onScroll()});
 nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
 
 const head=$('#top'),fab=$('#fab'),hero=$('#inicio'),contact=$('#contato');
@@ -40,6 +40,8 @@ const onScroll=()=>{const y=scrollY;head.classList.toggle('on',y>8);
  // header: esconde ao descer, reaparece ao subir
  if(!RM&&!nav.classList.contains('open')){if(y>lastY+4&&y>160)head.classList.add('hide');else if(y<lastY-4||y<160)head.classList.remove('hide')}
  lastY=y;
+ // header transparente enquanto a hero está atrás dele
+ head.classList.toggle('over',hero.getBoundingClientRect().bottom>72&&!nav.classList.contains('open'));
  const h=hero.getBoundingClientRect().bottom<0,c=contact.getBoundingClientRect().top<innerHeight*.8;fab.classList.toggle('show',h&&!c)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
@@ -141,6 +143,18 @@ if(!RM){addEventListener('scroll',()=>{if(mq.matches&&!ticking){ticking=true;req
 if('IntersectionObserver' in window){
  const pre=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.loading='eager';pre.unobserve(e.target)}}),{rootMargin:'800px 0px'});
  document.querySelectorAll('img[loading="lazy"]').forEach(i=>pre.observe(i));
+}
+
+// Hero: "De dia · Ao entardecer" com crossfade. A foto de dia só baixa depois que a página carrega.
+{
+ const sw=$('.hero-sw'),layers=[...document.querySelectorAll('.hb')];
+ const loadDay=()=>{const d=layers.find(l=>l.dataset.k==='dia');d.querySelectorAll('[data-srcset]').forEach(s=>{s.srcset=s.dataset.srcset;s.removeAttribute('data-srcset')});
+  const i=d.querySelector('img[data-src]');if(i){i.src=i.dataset.src;i.removeAttribute('data-src')}};
+ if(document.readyState==='complete')setTimeout(loadDay,800);else addEventListener('load',()=>setTimeout(loadDay,800),{once:true});
+ sw.hidden=false;
+ sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;loadDay();
+  sw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  layers.forEach(l=>l.classList.toggle('on',l.dataset.k===b.dataset.k))});
 }
 
 window.TF_OK=true;
