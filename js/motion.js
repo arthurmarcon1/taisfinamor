@@ -113,5 +113,32 @@ run('citacao',()=>{
   ws.forEach((w,i)=>{const o=(.15+.85*clamp(p*ws.length-i)).toFixed(2);if(last[i]!==o){last[i]=o;w.style.opacity=o}})});
 });
 
+/* ---------- 8. Como funciona ---------- */
+run('etapas',()=>{
+ const box=$('#steps'),steps=$$('#steps>div'),col=matchMedia('(max-width: 520px)'),last=[];
+ onScrollFns.push(()=>{const vh=innerHeight;let f;
+  if(col.matches){f=steps.map(s=>{const r=s.getBoundingClientRect();return clamp((vh*.65-r.top)/r.height)})}
+  else{const p=clamp((vh*.85-box.getBoundingClientRect().top)/(vh*.5));f=steps.map((s,i)=>clamp(p*steps.length-i))}
+  steps.forEach((s,i)=>{const v=f[i].toFixed(3);if(last[i]===v)return;last[i]=v;s.style.setProperty('--f',v);s.classList.toggle('lit',f[i]>.02)});
+ });
+});
+
+/* ---------- 9. Botões magnéticos (desktop) e pulso do WhatsApp (mobile) ---------- */
+run('magneticos',()=>{
+ $$('.hero .cta .btn, nav .btn, .contact .btn.lime').forEach(b=>{
+  b.classList.add('mag');let raf=0;
+  b.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!fine.matches)return;cancelAnimationFrame(raf);
+   raf=requestAnimationFrame(()=>{const r=b.getBoundingClientRect();
+    const dx=clamp((e.clientX-r.left-r.width/2)/(r.width/2),-1,1)*6,dy=clamp((e.clientY-r.top-r.height/2)/(r.height/2),-1,1)*6;
+    b.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`})});
+  b.addEventListener('pointerleave',()=>{cancelAnimationFrame(raf);b.style.transform=''});
+ });
+});
+run('fab',()=>{
+ const fab=$('#fab');let done=false;
+ const pulse=()=>{if(done||!fab.classList.contains('show'))return;done=true;fab.classList.add('pulse');fab.addEventListener('animationend',()=>fab.classList.remove('pulse'),{once:true})};
+ setTimeout(()=>{pulse();if(!done){const mo=new MutationObserver(()=>{pulse();if(done)mo.disconnect()});mo.observe(fab,{attributes:true,attributeFilter:['class']})}},8000);
+});
+
 ask();
 })();

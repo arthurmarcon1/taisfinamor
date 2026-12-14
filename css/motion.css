@@ -83,6 +83,25 @@ html.mo .lin.lin::before,html.mo .lin.lin::after{transform:none}
 /* ---------- 7. Citação acende palavra por palavra com o scroll ---------- */
 .qw{transition:opacity .25s linear}
 
+/* ---------- 8. Como funciona: linha preenche com o scroll, bolinhas acendem ---------- */
+.mo .steps>div::after{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--lime);transform:scaleX(var(--f,0));transform-origin:0 50%}
+.mo .steps>div::before{z-index:1;background:var(--stone);transition:background-color .5s ease,transform .6s var(--ease)}
+.mo .steps>div.lit::before{background:var(--lime);transform:scale(1.2)}
+@media(max-width:520px){
+ .mo .steps>div::after{left:-2px;right:auto;top:0;bottom:0;width:2px;height:auto;transform:scaleY(var(--f,0));transform-origin:50% 0}
+}
+
+/* ---------- 9. Microinterações ---------- */
+.mag{transition:transform .45s var(--ease),background .2s,color .2s,border-color .2s}
+.svc li a .arr{display:inline-block;transition:transform .4s var(--ease)}
+.svc li a:hover .arr,.svc li a:focus-visible .arr{transform:translateX(4px)}
+@media(max-width:760px){
+ .fab{transition:transform .9s var(--ease)}
+ .fab::after{content:"";position:absolute;inset:0;border-radius:6px;border:2px solid var(--lime);opacity:0;pointer-events:none}
+ .fab.pulse::after{animation:pulse 1.2s var(--ease) 1}
+}
+@keyframes pulse{from{opacity:.9;transform:none}to{opacity:0;transform:scale(1.04,1.4)}}
+
 @media (prefers-reduced-motion:reduce){
  .prog{display:none}
 }
