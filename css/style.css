@@ -64,10 +64,9 @@ nav .btn{min-height:42px;padding:0 18px;color:var(--ink)}
 @media(max-width:860px){
  .hero{grid-template-columns:1fr;max-height:none;min-height:0}
  .hero figure{order:-1;height:62svh}
- .hero .txt{padding:0 18px 48px;gap:22px}
+ .hero .txt{padding:36px 18px 48px;gap:22px}
  .hero figcaption{top:16px;bottom:auto;left:16px}
- .hlogo{width:96px;margin-top:-48px}
- .hlogo .sq{box-shadow:0 0 0 6px var(--bg)}
+ .hlogo{width:96px;margin-bottom:6px}
  .hero p{font-size:17px}
 }
 .award{background:var(--night);color:#f1ede6}
@@ -94,6 +93,7 @@ nav .btn{min-height:42px;padding:0 18px;color:var(--ink)}
 .card .meta{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-top:14px;font-size:14px;color:var(--soft)}
 .card .kind{color:var(--wood);font-weight:600}
 .card[hidden]{display:none}
+.card .ttl{display:none}
 @media(min-width:761px) and (max-width:1100px){.card.big,.card.mid{grid-column:span 6}}
 @media(max-width:760px){.card,.card.big,.card.mid{grid-column:1/-1}.card .ph{aspect-ratio:4/4.4}}
 .studio{background:var(--paper);border-block:1px solid var(--line)}
@@ -207,7 +207,7 @@ dialog.out{opacity:0;transition:opacity .25s ease-in}
 .hero .cta{animation:rise .8s cubic-bezier(.2,.7,.2,1) 1.15s both}
 .hero figcaption{animation:rise .7s cubic-bezier(.2,.7,.2,1) 1.4s both}
 /* máscara que abre de baixo para cima (estado final = escondida, então sem animação a foto aparece) */
-.hero figure::after{content:"";position:absolute;inset:0;background:var(--stone);transform-origin:50% 0;transform:scaleY(0);animation:maskUp 1.4s cubic-bezier(.75,0,.2,1) .1s both}
+.hero figure::after{content:"";position:absolute;inset:0;background:var(--stone);transform-origin:50% 0;transform:scaleY(0);animation:maskUp .9s cubic-bezier(.75,0,.2,1) 0s both}
 @keyframes lineUp{from{transform:translateY(105%)}to{transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes maskUp{from{transform:scaleY(1)}to{transform:scaleY(0)}}
@@ -237,4 +237,14 @@ dialog.out{opacity:0;transition:opacity .25s ease-in}
  .js .rv,.js .card.rv .sqr{opacity:1;transform:none}
  .track figure{opacity:1}
  header.hide{transform:none}
+}
+
+/* ---------- Mobile: foto inteira, nome abaixo, selo "Ver projeto" ---------- */
+@media(max-width:760px){
+ .card .meta{flex-wrap:wrap;row-gap:4px}
+ .card .ttl{display:block;flex:1 0 100%;font:400 30px/1.1 "Instrument Serif",Georgia,serif;color:var(--ink);letter-spacing:-.01em}
+ .sqr,.card.wide .sqr{left:auto;top:auto;right:12px;bottom:12px;width:auto;aspect-ratio:auto;padding:8px 12px;display:block}
+ .sqr .nm,.sqr .tm{display:none}
+ .sqr .go,.card:hover .go{position:static;display:block;font-size:13px;line-height:1.2;opacity:1;transform:none}
+ .js .card.rv .sqr{transform-origin:100% 100%}
 }
