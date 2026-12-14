@@ -1,0 +1,35 @@
+/* =========================================================
+   Animações extras. Cada efeito fica num bloco independente:
+   se um falhar, os outros continuam e nada fica escondido.
+   ========================================================= */
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(RM)return; // movimento reduzido: tudo aparece direto, sem animação
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const fine=matchMedia('(hover: hover) and (pointer: fine)');
+const run=(nome,fn)=>{try{fn()}catch(e){console.warn('motion: '+nome,e)}};
+document.documentElement.classList.add('mo');
+
+// Um único laço de scroll com requestAnimationFrame para todos os efeitos
+const onScrollFns=[];let queued=false;
+const frame=()=>{queued=false;for(const f of onScrollFns)f()};
+const ask=()=>{if(!queued){queued=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask,{passive:true});
+
+// Observador "entrou na tela" reutilizável
+const seen=(els,cb,opts={rootMargin:'0px 0px -10% 0px',threshold:.15})=>{
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cb(e.target);io.unobserve(e.target)}}),opts);
+ els.forEach(el=>io.observe(el))};
+
+/* ---------- 1. Fachada do contato desenha ao entrar na tela ---------- */
+run('fachada',()=>seen($$('.facade'),el=>el.classList.add('in'),{threshold:.2}));
+
+/* ---------- 2. Barra de progresso ---------- */
+run('progresso',()=>{
+ const bar=document.createElement('div');bar.className='prog';bar.setAttribute('aria-hidden','true');document.body.append(bar);
+ onScrollFns.push(()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max>0?clamp(scrollY/max):0})`});
+});
+
+ask();
+})();
