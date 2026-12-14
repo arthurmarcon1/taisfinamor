@@ -51,17 +51,56 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if
  document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  document.querySelectorAll('.card').forEach(c=>c.hidden=!(b.dataset.f==='Todos'||c.dataset.k===b.dataset.f))});
 
-const lb=$('#lb'),track=$('#track');let cur=null,idx=0;
-const pos=()=>{$('#lb-n').textContent=(idx+1)+' / '+cur.imgs.length;[...track.children].forEach((f,i)=>f.classList.toggle('on',i===idx))};
+const lb=$('#lb'),track=$('#track'),thumbs=$('#lb-th');let cur=null,idx=0,shown=-1,origin=null,busy=false;
+const EASE='cubic-bezier(.2,.7,.2,1)';
+const picHTML=(f,alt,extra='')=>`<picture><source srcset="img/${f}.webp" type="image/webp"><img src="img/${f}.jpg" alt="${alt}"${extra}></picture>`;
+// contador animado: o número novo entra subindo (ou descendo, ao voltar)
+const pos=()=>{
+ const n=$('#lb-n'),dir=idx>shown?1:-1;
+ n.innerHTML=`<span class="pn-w"><span class="pn">${idx+1}</span></span> / ${cur.imgs.length}`;
+ if(!RM&&shown>=0&&shown!==idx)n.querySelector('.pn').animate([{transform:`translateY(${dir*100}%)`,opacity:0},{transform:'none',opacity:1}],{duration:450,easing:EASE});
+ shown=idx;
+ [...track.children].forEach((f,i)=>f.classList.toggle('on',i===idx));
+ [...thumbs.children].forEach((t,i)=>{t.setAttribute('aria-current',i===idx);if(i===idx)t.scrollIntoView({block:'nearest',inline:'nearest'})});
+};
 const go=i=>{idx=Math.max(0,Math.min(cur.imgs.length-1,i));track.children[idx].scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'});pos()};
-const open=id=>{cur=P.find(p=>p.id===id);idx=0;
+
+// FLIP: retângulo onde a foto realmente aparece (object-fit: contain)
+const shownRect=(box,nw,nh)=>{const r=box.getBoundingClientRect(),s=Math.min(r.width/nw,r.height/nh),w=nw*s,h=nh*s;return{x:r.left+(r.width-w)/2,y:r.top+(r.height-h)/2,w,h}};
+const visible=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width>0};
+// estado "dentro do card": cobre o card (object-fit: cover) recortado por clip-path
+const cardFrame=(card,t)=>{const c=card.getBoundingClientRect(),s=Math.max(c.width/t.w,c.height/t.h),ix=(t.w-c.width/s)/2,iy=(t.h-c.height/s)/2;
+ return{transform:`translate(${(c.left-t.x-ix*s).toFixed(1)}px,${(c.top-t.y-iy*s).toFixed(1)}px) scale(${s.toFixed(4)})`,clipPath:`inset(${iy.toFixed(1)}px ${ix.toFixed(1)}px ${iy.toFixed(1)}px ${ix.toFixed(1)}px round ${(8/s).toFixed(1)}px)`}};
+const fullFrame={transform:'none',clipPath:'inset(0px 0px 0px 0px round 0px)'};
+const ghost=(src,t)=>{const g=new Image();g.src=src;g.alt='';g.className='lb-ghost';
+ Object.assign(g.style,{left:t.x+'px',top:t.y+'px',width:t.w+'px',height:t.h+'px'});lb.append(g);return g};
+
+const open=(id,card)=>{if(busy)return;cur=P.find(p=>p.id===id);idx=0;shown=-1;origin=card||null;
  $('#lb-t').innerHTML=nm(cur.name);$('#lb-s').textContent=cur.kind+' · '+cur.place;$('#lb-d').textContent=cur.info;
- track.innerHTML=cur.imgs.map(m=>`<figure><picture><source srcset="img/${m[0]}.webp" type="image/webp"><img src="img/${m[0]}.jpg" alt="${cur.name} — ${m[1]}" decoding="async"></picture></figure>`).join('');
- lb.showModal();track.scrollLeft=0;pos()};
-$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
-$('#lb-x').addEventListener('click',()=>{if(RM)return lb.close();lb.classList.add('out');setTimeout(()=>{lb.close();lb.classList.remove('out')},250)});
+ track.innerHTML=cur.imgs.map(m=>`<figure>${picHTML(m[0],cur.name+' — '+m[1],' decoding="async"')}</figure>`).join('');
+ thumbs.innerHTML=cur.imgs.map((m,i)=>`<button type="button" aria-label="Foto ${i+1}: ${m[1]}">${picHTML(m[0],'',' loading="lazy"')}</button>`).join('');
+ lb.showModal();track.scrollLeft=0;pos();
+ const src=card&&card.querySelector('.ph img');
+ if(RM||!src||!visible(src)||!src.naturalWidth)return;
+ const t=shownRect(track.children[0],src.naturalWidth,src.naturalHeight),g=ghost(src.currentSrc||src.src,t);
+ track.style.visibility='hidden';busy=true;
+ g.animate([cardFrame(card,t),fullFrame],{duration:750,easing:EASE}).finished.then(()=>{track.style.visibility='';g.remove();busy=false});
+};
+const close=()=>{if(busy||!lb.open)return;
+ if(RM){lb.close();return}
+ const card=origin,fig=track.children[idx],img=fig&&fig.querySelector('img');
+ lb.classList.add('out');
+ if(card&&!card.hidden&&visible(card)&&img&&img.naturalWidth){
+  busy=true;const t=shownRect(fig,img.naturalWidth,img.naturalHeight),g=ghost(img.currentSrc||img.src,t);track.style.visibility='hidden';
+  g.animate([fullFrame,cardFrame(card,t)],{duration:650,easing:EASE,fill:'forwards'}).finished.then(()=>{lb.close();lb.classList.remove('out');track.style.visibility='';g.remove();busy=false});
+ }else setTimeout(()=>{lb.close();lb.classList.remove('out')},320);
+};
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id,c)});
+$('#lb-x').addEventListener('click',close);
+lb.addEventListener('cancel',e=>{e.preventDefault();close()}); // Esc também anima
 $('#lb-p').addEventListener('click',()=>go(idx-1));
 $('#lb-f').addEventListener('click',()=>go(idx+1));
+thumbs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...thumbs.children].indexOf(b))});
 track.addEventListener('scroll',()=>{if(!cur)return;const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==idx){idx=i;pos()}},{passive:true});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)});
 document.querySelector('.award a').addEventListener('click',e=>{e.preventDefault();open('baunilha')});

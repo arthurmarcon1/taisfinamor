@@ -102,6 +102,26 @@ html.mo .lin.lin::before,html.mo .lin.lin::after{transform:none}
 }
 @keyframes pulse{from{opacity:.9;transform:none}to{opacity:0;transform:scale(1.04,1.4)}}
 
+/* ---------- 10. Galeria: FLIP, miniaturas, contador e Ken Burns ---------- */
+.lb-ghost{position:fixed;z-index:5;object-fit:contain;transform-origin:0 0;pointer-events:none;will-change:transform,clip-path}
+.track figure{overflow:hidden}
+.track figure.on img{animation:kb 14s cubic-bezier(.2,.6,.3,1) both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.lb .thumbs{display:flex;gap:8px;justify-content:center;overflow-x:auto;scrollbar-width:none;padding:12px clamp(16px,3vw,32px) 0}
+.lb .thumbs::-webkit-scrollbar{display:none}
+.lb .thumbs button{flex:none;width:64px;height:48px;padding:0;border:1px solid transparent;border-radius:4px;overflow:hidden;opacity:.4;transition:opacity .4s ease,border-color .4s ease}
+.lb .thumbs button:hover{opacity:.75;border-color:transparent}
+.lb .thumbs button[aria-current=true]{opacity:1;border-color:var(--lime)}
+.lb .thumbs img{width:100%;height:100%;object-fit:cover}
+.pn-w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.pn{display:inline-block}
+@media(max-width:600px){.lb .thumbs{justify-content:flex-start}.lb .thumbs button{width:52px;height:40px}}
+
+/* ---------- 11. Imagens entram com fade depois de carregar ---------- */
+.mo img.ld-wait{opacity:0;transition:opacity .9s ease}
+.mo img.ld-wait.ld{opacity:1}
+.mo .card .ph img{transition:transform 1.2s var(--ease) var(--d,0s),opacity .9s ease}
+
 @media (prefers-reduced-motion:reduce){
  .prog{display:none}
 }

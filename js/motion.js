@@ -140,5 +140,14 @@ run('fab',()=>{
  setTimeout(()=>{pulse();if(!done){const mo=new MutationObserver(()=>{pulse();if(done)mo.disconnect()});mo.observe(fab,{attributes:true,attributeFilter:['class']})}},8000);
 });
 
+/* ---------- 11. Fade das imagens ao carregar (só as que ainda não chegaram: sem "piscar") ---------- */
+run('imagens',()=>{
+ const prep=img=>{if(img.classList.contains('lb-ghost')||(img.complete&&img.naturalWidth))return;img.classList.add('ld-wait');
+  const done=()=>img.classList.add('ld');img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true})};
+ $$('img').forEach(prep);
+ // galeria e miniaturas são criadas depois
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)$$('img',n).forEach(prep)}))).observe($('#lb'),{childList:true,subtree:true});
+});
+
 ask();
 })();
