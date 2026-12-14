@@ -110,3 +110,10 @@ html.mo .lin.lin::before,html.mo .lin.lin::after{transform:none}
 @media (prefers-reduced-motion:reduce){
  .prog{display:none}
 }
+
+/* ---------- Lenis (rolagem suave no computador) ---------- */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}

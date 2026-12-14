@@ -94,5 +94,30 @@ run('imagens',()=>{
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)$$('img',n).forEach(prep)}))).observe($('#lb'),{childList:true,subtree:true});
 });
 
+/* ---------- 12. Rolagem suave (Lenis), só no computador ----------
+   Carregada do CDN com versão fixa, apenas em tela larga com mouse.
+   No celular e com movimento reduzido fica a rolagem nativa. */
+run('lenis',()=>{
+ if(!fine.matches||innerWidth<861)return;
+ const s=document.createElement('script');
+ s.src='https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js';s.async=true;
+ s.onload=()=>run('lenis-init',()=>{
+  if(typeof Lenis!=='function')return;
+  const lenis=new Lenis({autoRaf:true,lerp:.1});
+  window.TF_LENIS=lenis;
+  // links internos (#projetos etc.): rola com o Lenis descontando o header de 76px
+  document.addEventListener('click',e=>{
+   const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
+   const id=a.getAttribute('href');const el=id.length>1&&document.getElementById(id.slice(1));if(!el)return;
+   e.preventDefault();lenis.scrollTo(id==='#inicio'?0:Math.max(0,el.getBoundingClientRect().top+scrollY-76));
+   history.pushState(null,'',id)});
+  // galeria aberta: a página para; a galeria rola sozinha
+  const lb=$('#lb');
+  if(lb){lb.setAttribute('data-lenis-prevent','');
+   new MutationObserver(()=>lb.open?lenis.stop():lenis.start()).observe(lb,{attributes:true,attributeFilter:['open']})}
+ });
+ document.head.append(s);
+});
+
 ask();
 })();
