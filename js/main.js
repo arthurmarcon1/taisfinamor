@@ -137,5 +137,11 @@ const par=()=>{ticking=false;const r=pics.getBoundingClientRect();if(r.bottom<0|
 const setPx=()=>{const on=mq.matches&&!RM;document.documentElement.classList.toggle('px',on);if(on)par()};
 if(!RM){addEventListener('scroll',()=>{if(mq.matches&&!ticking){ticking=true;requestAnimationFrame(par)}},{passive:true});mq.addEventListener('change',setPx);setPx()}
 
+// Carregamento antecipado: fotos lazy começam a baixar 800px antes de entrar na tela
+if('IntersectionObserver' in window){
+ const pre=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.loading='eager';pre.unobserve(e.target)}}),{rootMargin:'800px 0px'});
+ document.querySelectorAll('img[loading="lazy"]').forEach(i=>pre.observe(i));
+}
+
 window.TF_OK=true;
 }

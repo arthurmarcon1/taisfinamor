@@ -64,10 +64,13 @@ nav .btn{min-height:42px;padding:0 18px;color:var(--ink)}
 @keyframes zoom{from{transform:scale(1.14)}to{transform:scale(1)}}
 @media(max-width:860px){
  .hero{grid-template-columns:1fr;max-height:none;min-height:0}
- .hero figure{order:-1;height:62svh}
- .hero .txt{padding:36px 18px 48px;gap:22px}
+ .hero figure{order:-1;height:58svh}
+ .hero .txt{padding:12px 18px 44px;gap:10px}
+ .hero .txt h1{font-size:40px}
+ .hero .txt>p{margin-top:6px}
+ .hero .cta{margin-top:8px}
  .hero figcaption{top:16px;bottom:auto;left:16px}
- .hlogo{width:96px;margin-bottom:6px}
+ .hlogo{width:48px}
  .hero p{font-size:17px}
 }
 .award{background:var(--night);color:#f1ede6}
@@ -196,9 +199,11 @@ dialog.out .lb{animation:fadeOut .3s ease-in both}
 .sqr .tm{position:absolute;left:16px;bottom:16px;width:22px;height:22px;fill:var(--ink)}
 .sqr .go{position:absolute;right:16px;bottom:16px;font-size:13px;font-weight:600}
 .card.wide .sqr{width:clamp(132px,34%,224px)}
-.sig{left:auto;right:-10px;top:28px;width:clamp(120px,32%,168px);padding:16px}
-.sig .nm{font-size:clamp(16px,1.5vw,19px)}
-@media(max-width:860px){.sig{right:12px;top:12px}}
+/* selo pequeno no canto da 2ª foto do Escritório */
+.studio .p2{position:relative}
+.sig{left:10px;top:10px;width:auto;aspect-ratio:auto;flex-direction:row;align-items:center;gap:7px;padding:6px 10px 6px 8px}
+.sig .nm{font-size:13px;line-height:1}
+.sig .tm{position:static;width:13px;height:13px}
 
 /* ---------- Hero: entrada em sequência ---------- */
 .hero .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
