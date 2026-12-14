@@ -107,7 +107,7 @@ document.querySelector('.award a').addEventListener('click',e=>{e.preventDefault
 
 /* ---------- Animações ao rolar ---------- */
 // Reveal em cascata: fade + translateY(24px). Atraso pelo índice entre irmãos.
-const groups=['.work .head p','.svc li','.steps>div','.how .lead','.studio .pics','.studio .body>p','.vals>div','.award .wrap>*','.contact .wrap>*'];
+const groups=['section h2','.work .head p','.studio blockquote','.svc li','.steps>div','.how .lead','.studio .pics','.studio .body>p','.vals>div','.award .wrap>*','.contact .wrap>*'];
 const io='IntersectionObserver' in window&&!RM&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.12});
 if(io){
  document.querySelectorAll(groups.join(',')).forEach(el=>{

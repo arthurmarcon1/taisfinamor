@@ -30,15 +30,9 @@
 /* ---------- 2. Barra de progresso ---------- */
 .prog{position:fixed;left:0;top:0;z-index:60;width:100%;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 
-/* ---------- 3. Títulos: palavra por palavra, saindo de uma máscara ---------- */
-.mo h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .16em 0;margin:0 -.08em -.16em 0}
-.mo h2 .w>span{display:inline-block;transform:translateY(112%);transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 60ms)}
-.mo h2.in .w>span{transform:none}
-/* sublinhado verde-limão em "espaço" (sem JS, já aparece desenhado) */
+/* ---------- 3. Sublinhado verde-limão em "espaço" (estático) ---------- */
 .contact h2 em{position:relative;display:inline-block}
 .contact h2 em::after{content:"";position:absolute;left:.02em;right:.04em;bottom:.04em;height:3px;background:var(--lime);transform-origin:0 50%}
-.mo .contact h2 em::after{transform:scaleX(0);transition:transform .9s var(--ease) var(--u,1s)}
-.mo .contact h2.in em::after{transform:none}
 
 /* ---------- 4. Linhas divisórias que crescem da esquerda ---------- */
 .mo .svc ul,.mo .contact dl,.mo .studio .vals{position:relative;border-top-color:transparent}
@@ -63,18 +57,12 @@ html.mo .lin.lin::before,html.mo .lin.lin::after{transform:none}
 @media(hover:hover) and (pointer:fine){
  .mo .card.cin:hover .ph img{transform:scale(1.05);transition-duration:.9s}
 }
-/* cursor "Ver" sobre os cards (desktop) */
-.cur{position:fixed;left:0;top:0;z-index:55;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font:600 15px Manrope,sans-serif;pointer-events:none;opacity:0;will-change:transform,opacity}
-.curon .card{cursor:none}
 /* mobile: cards empilham com sticky; o anterior encolhe levemente */
 @media(max-width:760px){
  .mo .card .sqr{transform-origin:100% 100%}
  .mo .grid{display:block}
  .mo .card{position:sticky;top:calc(14px + var(--k,0) * 10px);margin-bottom:28px;padding-bottom:6px;background:var(--bg);transform-origin:50% 0;will-change:transform}
 }
-
-/* ---------- 7. Citação acende palavra por palavra com o scroll ---------- */
-.qw{transition:opacity .25s linear}
 
 /* ---------- 8. Como funciona: linha preenche com o scroll, bolinhas acendem ---------- */
 .mo .steps>div::after{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--lime);transform:scaleX(var(--f,0));transform-origin:0 50%}
@@ -85,7 +73,6 @@ html.mo .lin.lin::before,html.mo .lin.lin::after{transform:none}
 }
 
 /* ---------- 9. Microinterações ---------- */
-.mag{transition:transform .45s var(--ease),background .2s,color .2s,border-color .2s}
 .svc li a .arr{display:inline-block;transition:transform .4s var(--ease)}
 .svc li a:hover .arr,.svc li a:focus-visible .arr{transform:translateX(4px)}
 @media(max-width:760px){
