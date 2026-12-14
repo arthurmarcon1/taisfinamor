@@ -55,5 +55,41 @@ run('linhas',()=>{
  seen(els,el=>el.classList.add('lin'),{rootMargin:'0px 0px -6% 0px',threshold:0});
 });
 
+/* ---------- 5. Cards: cortina, empilhamento (mobile) e cursor (desktop) ---------- */
+run('cards',()=>{
+ const cards=$$('.card'),wide=matchMedia('(min-width: 761px)');
+ cards.forEach((c,i)=>{c.style.setProperty('--d',(wide.matches?(i%2)*140:0)+'ms');c.style.setProperty('--k',i)});
+ seen(cards,c=>{c.classList.add('cin');setTimeout(()=>c.style.setProperty('--d','0ms'),1800)},{rootMargin:'0px 0px -8% 0px',threshold:.1});
+
+ // empilhar no mobile: quanto mais o próximo card cobre este, mais ele encolhe
+ const mobile=matchMedia('(max-width: 760px)');
+ onScrollFns.push(()=>{
+  const vis=cards.filter(c=>!c.hidden);
+  if(!mobile.matches){vis.forEach(c=>c.style.transform='');return}
+  const r=vis.map(c=>c.getBoundingClientRect());
+  vis.forEach((c,i)=>{
+   if(i===vis.length-1){c.style.transform='';return}
+   const k=clamp(1-(r[i+1].top-r[i].top)/r[i].height);
+   c.style.transform=k>0?`scale(${(1-.06*k).toFixed(4)})`:'';
+  });
+ });
+
+ // cursor personalizado com suavização (lerp)
+ const cur=document.createElement('div');cur.className='cur';cur.setAttribute('aria-hidden','true');cur.innerHTML='<span>Ver</span>';document.body.append(cur);
+ let tx=0,ty=0,x=0,y=0,s=0,ts=0,looping=false;
+ const loop=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;s+=(ts-s)*.16;
+  cur.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(3)})`;cur.style.opacity=Math.min(1,s*1.4).toFixed(3);
+  if(Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(ts-s)>.01)requestAnimationFrame(loop);else looping=false};
+ const kick=()=>{if(!looping){looping=true;requestAnimationFrame(loop)}};
+ const setOn=()=>document.documentElement.classList.toggle('curon',fine.matches&&wide.matches);setOn();
+ fine.addEventListener('change',setOn);wide.addEventListener('change',setOn);
+ const grid=$('#grid');
+ grid.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!document.documentElement.classList.contains('curon'))return;
+  tx=e.clientX;ty=e.clientY;const on=!!e.target.closest('.card');if(on&&ts===0&&s<.01){x=tx;y=ty}ts=on?1:0;kick()});
+ grid.addEventListener('pointerleave',()=>{ts=0;kick()});
+ // ao rolar com o mouse parado, confere se ainda está sobre um card
+ onScrollFns.push(()=>{if(!document.documentElement.classList.contains('curon')||!(tx||ty))return;const el=document.elementFromPoint(tx,ty);const on=!!(el&&el.closest('.card'));if(on!==(ts===1)){ts=on?1:0;kick()}});
+});
+
 ask();
 })();
