@@ -91,16 +91,6 @@ run('cards',()=>{
  onScrollFns.push(()=>{if(!document.documentElement.classList.contains('curon')||!(tx||ty))return;const el=document.elementFromPoint(tx,ty);const on=!!(el&&el.closest('.card'));if(on!==(ts===1)){ts=on?1:0;kick()}});
 });
 
-/* ---------- 6. Faixa: acelera com a velocidade do scroll e volta ao normal ---------- */
-run('faixa',()=>{
- const a=$('.band-in').getAnimations()[0];if(!a)return;
- let lastY=scrollY,lastT=performance.now(),rate=1,target=1,looping=false;
- const loop=()=>{target+=(1-target)*.04;rate+=(target-rate)*.08;a.playbackRate=rate;
-  if(Math.abs(rate-1)>.002||Math.abs(target-1)>.002)requestAnimationFrame(loop);else{a.playbackRate=1;looping=false}};
- onScrollFns.push(()=>{const t=performance.now(),v=Math.abs(scrollY-lastY)/Math.max(16,t-lastT);lastY=scrollY;lastT=t;
-  target=Math.max(target,1+Math.min(v*3,4));if(!looping){looping=true;requestAnimationFrame(loop)}});
-});
-
 /* ---------- 7. Citação: cada palavra vai de 0.15 a 1 conforme o scroll ---------- */
 run('citacao',()=>{
  const q=$('.studio blockquote');

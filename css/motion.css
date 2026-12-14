@@ -73,13 +73,6 @@ html.mo .lin.lin::before,html.mo .lin.lin::after{transform:none}
  .mo .card{position:sticky;top:calc(14px + var(--k,0) * 10px);margin-bottom:28px;padding-bottom:6px;background:var(--bg);transform-origin:50% 0;will-change:transform}
 }
 
-/* ---------- 6. Faixa em movimento (marquee só CSS; o JS só acelera com o scroll) ---------- */
-.band{overflow:hidden;border-top:1px solid var(--line);padding:clamp(22px,3vw,40px) 0}
-.band-in{display:flex;width:max-content;animation:marq 70s linear infinite}
-.band span{font:400 clamp(44px,7vw,96px)/1.05 "Instrument Serif",Georgia,serif;white-space:pre;letter-spacing:-.01em}
-.band em{color:var(--wood)}
-@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
 /* ---------- 7. Citação acende palavra por palavra com o scroll ---------- */
 .qw{transition:opacity .25s linear}
 
