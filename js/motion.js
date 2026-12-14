@@ -59,6 +59,15 @@ run('cards',()=>{
 
 });
 
+/* ---------- Pausas: a foto anda a 85% da velocidade do scroll ---------- */
+run('pausas',()=>{
+ const ps=$$('.pause').map(s=>({s,img:$('.pause-img',s)}));
+ ps.forEach(o=>o.img.style.willChange='transform');
+ onScrollFns.push(()=>{const vh=innerHeight;
+  ps.forEach(({s,img})=>{const r=s.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;
+   img.style.transform=`translate3d(0,${((r.top+r.height/2-vh/2)*-.15).toFixed(1)}px,0)`})});
+});
+
 /* ---------- 8. Como funciona ---------- */
 run('etapas',()=>{
  const box=$('#steps'),steps=$$('#steps>div'),col=matchMedia('(max-width: 520px)'),last=[];

@@ -122,6 +122,14 @@ nav .btn{min-height:42px;padding:0 18px;color:var(--ink)}
 .card .ttl{display:none}
 @media(min-width:761px) and (max-width:1100px){.card.big,.card.mid{grid-column:span 6}}
 @media(max-width:760px){.card,.card.big,.card.mid{grid-column:1/-1}.card .ph{aspect-ratio:4/4.4}}
+/* ---------- Pausas: foto em largura total com frase ---------- */
+.pause{position:relative;height:92svh;min-height:480px;overflow:hidden;display:flex;align-items:flex-end;background:var(--stone);color:#f4f1ec}
+.pause-img{position:absolute;left:0;right:0;top:-18%;height:136%}
+.pause-img img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
+.pause::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(20,18,16,.72) 0%,rgba(20,18,16,.3) 40%,rgba(20,18,16,0) 70%)}
+.pause-txt{position:relative;z-index:1;width:100%;padding-bottom:clamp(48px,9vh,96px)}
+.pause-q{font:400 clamp(36px,5.4vw,76px)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;max-width:15ch}
+.pause-c{margin-top:18px;font-size:13px;letter-spacing:.04em;color:rgba(244,241,236,.78)}
 .studio{background:var(--paper);border-block:1px solid var(--line)}
 .studio .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);padding-block:clamp(72px,10vw,128px);align-items:center}
 .studio .pics{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:end}
